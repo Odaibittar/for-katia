@@ -1236,7 +1236,68 @@
     </div>
 
     <!-- ================= FINALE ================= -->
-    <section class="finale" id="finale">
+    
+<style>
+#selfie{padding:70px 20px 60px;text-align:center}
+#selfie .sf-wrap{max-width:440px;margin:0 auto}
+#selfie h2{margin:8px 0 6px}
+.sf-frame{position:relative;width:100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#0a1030;border:2px solid rgba(232,184,75,.65);box-shadow:0 18px 50px rgba(0,0,0,.5);margin:18px auto 14px}
+.sf-frame video,.sf-frame img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sf-frame video{transform:scaleX(-1)}
+.sf-overlay{position:absolute;inset:0;pointer-events:none}
+.sf-overlay .band-t{position:absolute;top:0;left:0;right:0;padding:16px 10px 30px;background:linear-gradient(180deg,rgba(5,8,26,.62),rgba(5,8,26,0));color:#fff}
+.sf-overlay .band-t .hn{font-size:13px;letter-spacing:4px;font-weight:700}
+.sf-overlay .band-t .yr{font-size:52px;font-weight:900;color:#e8b84b;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.sf-overlay .band-b{position:absolute;bottom:0;left:0;right:0;padding:34px 10px 14px;background:linear-gradient(0deg,rgba(5,8,26,.68),rgba(5,8,26,0));color:#fff}
+.sf-overlay .band-b .names{font-size:24px;font-weight:800}
+.sf-overlay .band-b .names .ht{color:#ff5d7e}
+.sf-overlay .band-b .sub{font-size:12.5px;color:#cfd6ff;margin-top:3px;letter-spacing:.4px}
+.sf-overlay .tree{position:absolute;bottom:12px;width:26px;height:34px;opacity:.95}
+.sf-overlay .tree.l{left:12px}.sf-overlay .tree.r{right:12px}
+.sf-btn{display:inline-block;margin:6px 5px;padding:13px 22px;border-radius:999px;border:1px solid rgba(232,184,75,.7);background:rgba(232,184,75,.12);color:#f5d67b;font-size:16px;font-weight:700;cursor:pointer}
+.sf-btn.primary{background:#e8b84b;color:#231a04}
+.sf-btn:active{transform:scale(.97)}
+#camNote{color:#ffb3c1;font-size:14px;min-height:20px;margin-top:8px}
+.sf-hidden{display:none!important}
+</style>
+
+
+<section id="ustonight" style="padding:70px 20px 10px;text-align:center">
+  <div style="letter-spacing:4px;font-size:12px;color:#e8b84b;font-weight:700">US, TONIGHT</div>
+  <h2 style="margin:8px 0 6px">The Photo That Hasn't Happened Yet</h2>
+  <p style="color:#cfd6ff;max-width:400px;margin:0 auto 18px">Our wedding day, moved into tonight. Until we stand in the same frame for real — this is us, tonight: same sky, same fireworks, two cities, one picture.</p>
+  <figure style="max-width:440px;margin:0 auto">
+    <img src="assets/us-tonight.jpg" alt="Odai and Katia under the New Year fireworks" style="width:100%;border-radius:22px;border:2px solid rgba(232,184,75,.65);box-shadow:0 18px 50px rgba(0,0,0,.5);display:block">
+    <figcaption style="color:#8f97c9;font-size:13px;margin-top:10px">Stockholm × Erbil — 31 December 2026</figcaption>
+  </figure>
+</section>
+
+<section id="selfie">
+  <div class="sf-wrap">
+    <div style="letter-spacing:4px;font-size:12px;color:#e8b84b;font-weight:700">ONE LAST THING</div>
+    <h2>Take Tonight With You 📸</h2>
+    <p style="color:#cfd6ff;max-width:380px;margin:0 auto">Open your camera, step into our 2027 frame, and keep a piece of tonight forever — wherever tonight finds you.</p>
+    <div class="sf-frame sf-hidden" id="sfFrame">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <img class="shot sf-hidden" id="camShot" alt="Your 2027 selfie">
+      <div class="sf-overlay">
+        <div class="band-t"><div class="hn">✦ HAPPY NEW YEAR ✦</div><div class="yr">2027</div></div>
+        <svg class="tree l" viewBox="0 0 26 34"><polygon points="13,0 24,14 18,14 26,26 16,26 16,34 10,34 10,26 0,26 8,14 2,14" fill="#1f7a4d"/><circle cx="13" cy="10" r="2" fill="#e8b84b"/><circle cx="9" cy="19" r="1.7" fill="#ff5d7e"/><circle cx="17" cy="22" r="1.7" fill="#e8b84b"/></svg><svg class="tree r" viewBox="0 0 26 34"><polygon points="13,0 24,14 18,14 26,26 16,26 16,34 10,34 10,26 0,26 8,14 2,14" fill="#1f7a4d"/><circle cx="13" cy="10" r="2" fill="#e8b84b"/><circle cx="9" cy="19" r="1.7" fill="#ff5d7e"/><circle cx="17" cy="22" r="1.7" fill="#e8b84b"/></svg>
+        <div class="band-b"><div class="names">Odai <span class="ht">♥</span> Katia</div><div class="sub">Stockholm × Erbil — 3,000 km apart, 0 heartbeats apart</div></div>
+      </div>
+    </div>
+    <div>
+      <button class="sf-btn primary" id="camOpen">📷 Open the 2027 Camera</button>
+      <button class="sf-btn sf-hidden" id="camSnap">✨ Snap it</button>
+      <a class="sf-btn primary sf-hidden" id="camSave" download="odai-and-katia-2027.jpg">💾 Save the photo</a>
+      <button class="sf-btn sf-hidden" id="camRetake">↩ Retake</button>
+      <label class="sf-btn sf-hidden" id="camPickLabel" for="camPick">🖼 Choose a photo instead</label>
+      <input type="file" id="camPick" accept="image/*" class="sf-hidden">
+    </div>
+    <div id="camNote"></div>
+  </div>
+</section>
+<section class="finale" id="finale">
       <canvas id="finaleCanvas" aria-hidden="true"></canvas>
       <div id="floaters" aria-hidden="true"></div>
       <div class="finale-inner wrap">
@@ -2149,5 +2210,106 @@
         spawnKisses(30);
       });
     </script>
-  </body>
+  
+<script>
+(function(){
+  var stream=null, mode='idle', pickedImg=null;
+  var $=function(id){return document.getElementById(id)};
+  var frame=$('sfFrame'), video=$('camVideo'), shot=$('camShot'),
+      bOpen=$('camOpen'), bSnap=$('camSnap'), bSave=$('camSave'),
+      bRetake=$('camRetake'), pick=$('camPick'), pickLabel=$('camPickLabel'), note=$('camNote');
+  function show(el,on){el.classList.toggle('sf-hidden',!on)}
+  function stopStream(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+  function setMode(m){
+    mode=m;
+    show(frame, m!=='idle');
+    show(video, m==='live');
+    show(shot, m==='shot');
+    show(bOpen, m==='idle');
+    show(bSnap, m==='live');
+    show(bSave, m==='shot');
+    show(bRetake, m==='shot');
+    show(pickLabel, m==='idle');
+  }
+  bOpen.addEventListener('click', function(){
+    note.textContent='';
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      note.textContent='This browser cannot open the camera here — tap “Choose a photo instead” and I will frame it for you. 💛';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})
+      .then(function(s){ stream=s; video.srcObject=s; pickedImg=null; setMode('live'); })
+      .catch(function(){
+        note.textContent='The camera said no this time — tap “Choose a photo instead” and I will frame it for you. 💛';
+      });
+  });
+  pick.addEventListener('change', function(){
+    if(!pick.files || !pick.files[0]) return;
+    var url=URL.createObjectURL(pick.files[0]);
+    var img=new Image();
+    img.onload=function(){ pickedImg=img; shot.src=url; stopStream(); setMode('shot'); draw(); };
+    img.src=url;
+  });
+  function coverDraw(ctx,src,sw,sh,W,H,mirror){
+    var scale=Math.max(W/sw,H/sh), w=sw*scale, h=sh*scale, x=(W-w)/2, y=(H-h)/2;
+    ctx.save();
+    if(mirror){ ctx.translate(W,0); ctx.scale(-1,1); ctx.drawImage(src,W-x-w,y,w,h); }
+    else ctx.drawImage(src,x,y,w,h);
+    ctx.restore();
+  }
+  function tree(ctx,x,y,s){
+    ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+    ctx.fillStyle='#1f7a4d';
+    ctx.beginPath();
+    ctx.moveTo(13,0); ctx.lineTo(24,14); ctx.lineTo(18,14); ctx.lineTo(26,26); ctx.lineTo(16,26);
+    ctx.lineTo(16,34); ctx.lineTo(10,34); ctx.lineTo(10,26); ctx.lineTo(0,26); ctx.lineTo(8,14); ctx.lineTo(2,14);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#e8b84b'; ctx.beginPath(); ctx.arc(13,10,2.2,0,7); ctx.fill();
+    ctx.fillStyle='#ff5d7e'; ctx.beginPath(); ctx.arc(9,19,1.8,0,7); ctx.fill();
+    ctx.restore();
+  }
+  function draw(){
+    var W=1080,H=1440,c=document.createElement('canvas'); c.width=W; c.height=H;
+    var ctx=c.getContext('2d');
+    if(mode==='live' || (mode==='shot' && !pickedImg)){
+      if(video.videoWidth) coverDraw(ctx,video,video.videoWidth,video.videoHeight,W,H,true);
+    } else if(pickedImg){
+      coverDraw(ctx,pickedImg,pickedImg.naturalWidth,pickedImg.naturalHeight,W,H,false);
+    }
+    var g=ctx.createLinearGradient(0,0,0,300);
+    g.addColorStop(0,'rgba(5,8,26,0.62)'); g.addColorStop(1,'rgba(5,8,26,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,300);
+    var g2=ctx.createLinearGradient(0,H-340,0,H);
+    g2.addColorStop(0,'rgba(5,8,26,0)'); g2.addColorStop(1,'rgba(5,8,26,0.68)');
+    ctx.fillStyle=g2; ctx.fillRect(0,H-340,W,340);
+    ctx.strokeStyle='#e8b84b'; ctx.lineWidth=7; ctx.strokeRect(26,26,W-52,H-52);
+    ctx.lineWidth=2; ctx.strokeRect(46,46,W-92,H-92);
+    ctx.textAlign='center';
+    ctx.fillStyle='#ffffff'; ctx.font='700 40px Arial'; 
+    ctx.fillText('✦  H A P P Y   N E W   Y E A R  ✦', W/2, 108);
+    ctx.fillStyle='#e8b84b'; ctx.font='900 168px Arial';
+    ctx.shadowColor='rgba(0,0,0,0.45)'; ctx.shadowBlur=18;
+    ctx.fillText('2027', W/2, 268);
+    ctx.shadowBlur=0;
+    ctx.fillStyle='#ffffff'; ctx.font='800 74px Arial';
+    ctx.fillText('Odai ♥ Katia', W/2, H-128);
+    ctx.fillStyle='#cfd6ff'; ctx.font='400 37px Arial';
+    ctx.fillText('Stockholm × Erbil — 3,000 km apart, 0 heartbeats apart', W/2, H-66);
+    tree(ctx,44,H-190,2.6); tree(ctx,W-112,H-190,2.6);
+    bSave.href=c.toDataURL('image/jpeg',0.92);
+  }
+  bSnap.addEventListener('click', function(){
+    if(!video.videoWidth){ note.textContent='One more second — the camera is still warming up…'; return; }
+    shot.src=''; pickedImg=null; draw();
+    // freeze the preview with the composited frame
+    shot.src=bSave.href; setMode('shot'); stopStream();
+  });
+  bRetake.addEventListener('click', function(){
+    bSave.removeAttribute('href'); pickedImg=null; shot.src='';
+    if(stream){ setMode('live'); } else { setMode('idle'); }
+  });
+  setMode('idle');
+})();
+</script>
+</body>
 </html>
